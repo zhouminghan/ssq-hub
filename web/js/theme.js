@@ -15,6 +15,7 @@ let initialized = false;
 let mediaQuery = null;
 
 function storedMode() {
+  // Mirrors the pre-paint boot script in index.html; keep both in sync.
   try {
     const value = localStorage.getItem('theme');
     return value === 'light' || value === 'dark' ? value : null;

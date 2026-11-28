@@ -2,10 +2,8 @@
 import { h, qs } from './utils/dom.js';
 import { loadStats } from './data-loader.js';
 import { pad2 } from './utils/format.js';
+import { BLUE_MAX, RED_MAX } from './domain.js';
 import { showProfile } from './number-profile.js';
-
-const RED_MAX = 33;
-const BLUE_MAX = 16;
 
 let rendered = false;
 let activeColor = 'red';

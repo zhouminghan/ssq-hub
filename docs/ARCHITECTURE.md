@@ -106,7 +106,8 @@ unchanged.
 | `main.js` | Boot, data orchestration, view state and errors |
 | `dashboard.js` | Latest draw, scale, freshness and navigation |
 | `data-loader.js` | Fetch, CDN fallback, browser cache and TTL cache |
-| `store.js` | Small pub/sub state container |
+| `store.js` | Keyed pub/sub state container |
+| `domain.js` | Ball ranges, count, structure and draw schedule |
 | `filter-bar.js` | Recent N, year, compare, custom N and reset |
 | `trend-table.js` | 58-column table, omissions and structure cells |
 | `trend-overlay.js` | Blue-ball SVG line |

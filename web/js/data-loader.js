@@ -223,10 +223,6 @@ export async function loadPauseWindowsState() {
   }
 }
 
-export async function loadPauseWindows() {
-  return (await loadPauseWindowsState()).windows;
-}
-
 /**
  * 加载最近 N 期：从最新年份倒着累积，直到凑够 N 期
  * 返回按时间升序排列的 draws[]

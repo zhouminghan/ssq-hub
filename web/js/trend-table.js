@@ -1,6 +1,7 @@
 // ── 走势表渲染 ──
 import { h, clear } from './utils/dom.js';
-import { structure, pad2, issueYear, issueSeq } from './utils/format.js';
+import { pad2, issueYear, issueSeq } from './utils/format.js';
+import { BLUE_MAX, RED_MAX, structure } from './domain.js';
 import { showProfile } from './number-profile.js';
 
 /**
@@ -29,7 +30,7 @@ export function renderTrend(table, draws, opts = {}) {
   const thead = h('thead');
 
   const redHeads = [];
-  for (let n = 1; n <= 33; n++) {
+  for (let n = 1; n <= RED_MAX; n++) {
     redHeads.push(h('th.zone-red', { scope: 'col' }, [
       h('button.number-head', {
         type: 'button',
@@ -39,7 +40,7 @@ export function renderTrend(table, draws, opts = {}) {
     ]));
   }
   const blueHeads = [];
-  for (let n = 1; n <= 16; n++) {
+  for (let n = 1; n <= BLUE_MAX; n++) {
     blueHeads.push(h('th.zone-blue', { scope: 'col' }, [
       h('button.number-head', {
         type: 'button',
@@ -74,8 +75,8 @@ export function renderTrend(table, draws, opts = {}) {
   const tbody = h('tbody');
 
   // 同号遗漏：上一行未命中则 +1，命中则置 0
-  const redMiss = new Array(34).fill(0);   // index 1..33
-  const blueMiss = new Array(17).fill(0);  // index 1..16
+  const redMiss = new Array(RED_MAX + 1).fill(0);   // index 1..33
+  const blueMiss = new Array(BLUE_MAX + 1).fill(0); // index 1..16
 
   // 最近 5 期高亮：仅对最末 5 行的命中球应用脉冲动效，避免长表全闪干扰阅读
   const total = draws.length;
@@ -99,7 +100,7 @@ export function renderTrend(table, draws, opts = {}) {
     cells.push(issueCell);
 
     // 红球 1..33
-    for (let n = 1; n <= 33; n++) {
+    for (let n = 1; n <= RED_MAX; n++) {
       if (redSet.has(n)) {
         redMiss[n] = 0;
         cells.push(
@@ -127,7 +128,7 @@ export function renderTrend(table, draws, opts = {}) {
     }
 
     // 蓝球 1..16
-    for (let n = 1; n <= 16; n++) {
+    for (let n = 1; n <= BLUE_MAX; n++) {
       if (blue === n) {
         blueMiss[n] = 0;
         cells.push(
@@ -141,7 +142,7 @@ export function renderTrend(table, draws, opts = {}) {
       } else {
         blueMiss[n]++;
         const m = blueMiss[n];
-        const cls = m >= 16 ? 'col-blue miss-hot' : 'col-blue';
+        const cls = m >= BLUE_MAX ? 'col-blue miss-hot' : 'col-blue';
         cells.push(
           h('td', {
             class: cls,

@@ -13,7 +13,7 @@ body {
   left: 16px;
   z-index: 9999;
   padding: 8px 14px;
-  color: #fff;
+  color: var(--on-primary);
   background: var(--primary);
   border-radius: 0 0 var(--radius) var(--radius);
   font-size: 13px;
@@ -295,7 +295,7 @@ body {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  color: #fff;
+  color: var(--ball-text);
   border-radius: 50%;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -312,13 +312,6 @@ body {
 
 .draw-ball:active {
   transform: translateY(0);
-}
-
-:root[data-theme="dark"] .draw-ball,
-:root[data-theme="dark"] .trend-table .ball,
-:root[data-theme="dark"] .frequency-ball,
-:root[data-theme="dark"] .np-bigball {
-  color: #0f141c;
 }
 
 .draw-ball.red {

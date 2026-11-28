@@ -250,6 +250,11 @@
 
   .overview-metric strong {
     font-size: 12px;
+    white-space: normal;
+  }
+
+  .overview-status-detail {
+    white-space: normal;
   }
 
   .filter-bar {

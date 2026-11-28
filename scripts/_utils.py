@@ -3,6 +3,23 @@ import json
 import os
 import tempfile
 
+_MISSING = object()
+
+
+def load_json(filepath, default=_MISSING):
+    """Read and parse a JSON file.
+
+    With the default sentinel, a missing file raises FileNotFoundError, matching
+    callers that require the file to exist. Pass ``default=None`` to treat a
+    missing file as an empty value.
+    """
+    if not os.path.exists(filepath):
+        if default is _MISSING:
+            raise FileNotFoundError(filepath)
+        return default
+    with open(filepath, encoding="utf-8") as file:
+        return json.load(file)
+
 
 def write_if_changed(filepath, content, indent=2):
     """不变式：读旧 → 字符串比较 → 不等才写。破坏会让 mtime 失真。

@@ -144,7 +144,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--ball-text);
   border-radius: 50%;
   font-family: var(--font-mono);
   font-size: 11px;

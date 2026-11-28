@@ -4,7 +4,7 @@ import { store } from './store.js';
 import {
   getDataLoadState, loadIndex, loadLatest, loadPauseWindowsState, loadRecent, loadYear, loadIssues,
 } from './data-loader.js';
-import { mountFilterBar } from './filter-bar.js';
+import { DEFAULT_RECENT, mountFilterBar } from './filter-bar.js';
 import { renderTrend } from './trend-table.js';
 import { bindOverlay } from './trend-overlay.js';
 import { mountNumberProfile } from './number-profile.js';
@@ -85,7 +85,7 @@ async function renderByFilter() {
   let compareMode = false;
   try {
     if (filter.mode === 'recent') {
-      draws = await loadRecent(filter.recent || 50);
+      draws = await loadRecent(filter.recent || DEFAULT_RECENT);
     } else if (filter.mode === 'year') {
       draws = await loadYear(filter.year);
     } else if (filter.mode === 'compare') {
@@ -94,7 +94,7 @@ async function renderByFilter() {
         ? await loadIssues(filter.compareIssues)
         : [];
     } else {
-      draws = await loadRecent(50);
+      draws = await loadRecent(DEFAULT_RECENT);
     }
   } catch (error) {
     if (token !== renderToken) return;

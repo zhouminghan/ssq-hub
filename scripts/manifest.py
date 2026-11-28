@@ -15,7 +15,7 @@ from _paths import (
     MANIFEST_FILE,
     SOURCE_STATE_FILE,
 )
-from _utils import write_if_changed
+from _utils import load_json, write_if_changed
 from schema import draw_fingerprint, validate_unique_sorted
 
 SCHEMA_VERSION = "2.0.0"
@@ -24,13 +24,6 @@ PIPELINE_VERSION = "2.0.0"
 
 def utc_now() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
-def load_json(path: str, default=None):
-    if not os.path.exists(path):
-        return default
-    with open(path, encoding="utf-8") as file:
-        return json.load(file)
 
 
 def load_history_strict() -> list[dict]:
@@ -96,7 +89,7 @@ def verify_history_against_baseline(
     baseline: dict | None = None,
 ) -> list[str]:
     """Allow new issues while rejecting missing or modified protected records."""
-    baseline = baseline if baseline is not None else load_json(HISTORY_BASELINE_FILE)
+    baseline = baseline if baseline is not None else load_json(HISTORY_BASELINE_FILE, default=None)
     if not baseline:
         return ["history_baseline.json is missing"]
 
@@ -123,7 +116,7 @@ def verify_history_against_baseline(
 
 
 def resolve_source_label(default: str = "Public lottery issue records") -> str:
-    state = load_json(SOURCE_STATE_FILE)
+    state = load_json(SOURCE_STATE_FILE, default=None)
     sources = state.get("sources", []) if state else []
     return " + ".join(sources) if sources else default
 
@@ -147,7 +140,7 @@ def build_manifest(draws: list[dict], source: str | None = None) -> dict:
         })
 
     generated_at = utc_now()
-    previous = load_json(MANIFEST_FILE)
+    previous = load_json(MANIFEST_FILE, default=None)
     stable_fields = (
         "records_sha256",
         "total",

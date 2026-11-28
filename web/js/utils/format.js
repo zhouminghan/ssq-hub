@@ -1,12 +1,13 @@
-// ── 期号 / 日期 / 结构特征 ──
+// ── 期号 / 日期格式化 ──
 export const pad2 = (n) => String(n).padStart(2, '0');
 
 /** 期号 → 年份（"2024055" → "2024"） */
 export const issueYear = (issue) => String(issue).slice(0, 4);
 /** 期号 → 期内序号（"2024055" → "055"） */
 export const issueSeq = (issue) => String(issue).slice(4);
-/** 期号格式化为 YYYY-NNN */
-export const fmtIssue = (issue) => `${issueYear(issue)}-${issueSeq(issue)}`;
+
+/** 双色球开奖星期（周日=0）：每周二、四、日 */
+export const DRAW_WEEKDAYS = [0, 2, 4];
 
 /**
  * 推算下一期期号，处理跨年进位
@@ -45,28 +46,13 @@ export function nextDrawDate(latestDate, pauseWindows = []) {
   // 用本地 midnight 解析，避免 `new Date('YYYY-MM-DD')` 解析为 UTC midnight
   // 导致非 UTC+8 时区 getDate()/getDay() 差一天
   const [y, m, d] = latestDate.split('-').map(Number);
-  const date = new Date(y, m - 1, d);
-
-  // 双色球开奖规律：周二、周四、周日
   const nextDay = new Date(y, m - 1, d);
-  
-  // 计算下一个开奖日
-  const dayOfWeek = date.getDay(); // 0=周日, 1=周一, ..., 6=周六
-  
-  if (dayOfWeek === 0) { // 周日 → 周二
-    nextDay.setDate(date.getDate() + 2);
-  } else if (dayOfWeek === 2) { // 周二 → 周四
-    nextDay.setDate(date.getDate() + 2);
-  } else if (dayOfWeek === 4) { // 周四 → 周日
-    nextDay.setDate(date.getDate() + 3);
-  } else {
-    // 如果不是开奖日，找到下一个开奖日
-    if (dayOfWeek === 1) nextDay.setDate(date.getDate() + 1); // 周一 → 周二
-    else if (dayOfWeek === 3) nextDay.setDate(date.getDate() + 1); // 周三 → 周四
-    else if (dayOfWeek === 5) nextDay.setDate(date.getDate() + 2); // 周五 → 周日
-    else if (dayOfWeek === 6) nextDay.setDate(date.getDate() + 1); // 周六 → 周日
-  }
-  
+
+  // 从最新一期之后找下一个开奖日（周二、四、日）。
+  do {
+    nextDay.setDate(nextDay.getDate() + 1);
+  } while (!DRAW_WEEKDAYS.includes(nextDay.getDay()));
+
   // 配置了官方/临时停售窗口时跳过停售日期，再落到下一个开奖日。
   const isPaused = (value) => {
     const text = formatDate(value);
@@ -75,7 +61,7 @@ export function nextDrawDate(latestDate, pauseWindows = []) {
   while (isPaused(nextDay)) {
     nextDay.setDate(nextDay.getDate() + 1);
   }
-  while (![0, 2, 4].includes(nextDay.getDay())) {
+  while (!DRAW_WEEKDAYS.includes(nextDay.getDay())) {
     nextDay.setDate(nextDay.getDate() + 1);
   }
   return formatDate(nextDay);
@@ -98,38 +84,6 @@ function formatDate(date) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
-}
-
-/** 红球范围 1..33 内的质数集合 */
-const RED_PRIMES = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]);
-
-/** 计算红球结构特征（和值 / 跨度 / 奇偶 / 大小 / 三区分布 / 质合 / 各类形态） */
-export function structure(red) {
-  const sorted = [...red].sort((a, b) => a - b);
-  const sum = sorted.reduce((a, b) => a + b, 0);
-  const span = sorted[sorted.length - 1] - sorted[0]; // 跨度：最大 - 最小
-
-  const odd = sorted.filter((n) => n % 2 === 1).length;
-  const even = 6 - odd;
-  const small = sorted.filter((n) => n <= 16).length;
-  const big = 6 - small;
-  const prime = sorted.filter((n) => RED_PRIMES.has(n)).length;
-  const composite = 6 - prime;
-  const z1 = sorted.filter((n) => n <= 11).length;
-  const z2 = sorted.filter((n) => n >= 12 && n <= 22).length;
-  const z3 = sorted.filter((n) => n >= 23 && n <= 33).length;
-
-  // 形态：按号码升序排列后的逐位类型串（如 "小小小大大大"、"奇偶奇奇偶奇"、"质合合质合合"）
-  const bigSmallShape = sorted.map((n) => (n <= 16 ? '小' : '大')).join('');
-  const oddEvenShape = sorted.map((n) => (n % 2 === 1 ? '奇' : '偶')).join('');
-  const primeShape = sorted.map((n) => (RED_PRIMES.has(n) ? '质' : '合')).join('');
-
-  return {
-    sum, span,
-    odd, even, small, big, prime, composite,
-    zone: `${z1}:${z2}:${z3}`, z1, z2, z3,
-    bigSmallShape, oddEvenShape, primeShape,
-  };
 }
 
 /** rAF 节流 */

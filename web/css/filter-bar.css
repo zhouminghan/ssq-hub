@@ -142,7 +142,7 @@
 }
 
 .btn-apply {
-  color: #fff;
+  color: var(--on-primary);
   background: var(--primary);
 }
 

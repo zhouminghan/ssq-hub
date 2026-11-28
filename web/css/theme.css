@@ -46,6 +46,8 @@
   --danger: #c62b34;
   --danger-soft: #fff0f1;
   --focus: #175cd3;
+  --on-primary: #ffffff;
+  --ball-text: #ffffff;
   --chart-strong: #334155;
   --chart-mid: #64748b;
   --chart-soft: #94a3b8;
@@ -123,6 +125,8 @@
   --danger: #ff8d92;
   --danger-soft: rgba(255, 141, 146, 0.13);
   --focus: #75a9ff;
+  --on-primary: #0f141c;
+  --ball-text: #0f141c;
   --chart-strong: #d5dde8;
   --chart-mid: #9eacbe;
   --chart-soft: #6f7f94;

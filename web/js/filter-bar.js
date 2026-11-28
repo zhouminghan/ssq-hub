@@ -4,6 +4,7 @@ import { store } from './store.js';
 import { loadIndex, loadLatest } from './data-loader.js';
 
 const QUICK_RANGES = [30, 50, 100, 150, 300];
+export const DEFAULT_RECENT = 50;
 
 let idxCache = null;
 let latestCache = null;
@@ -35,7 +36,7 @@ export async function mountFilterBar(root) {
   const latestYear = idx.years[idx.years.length - 1].year;
   const defaultFilter = {
     mode: 'recent',
-    recent: 50,
+    recent: DEFAULT_RECENT,
     year: latestYear,
     compareIssues: defaultCompareIssues(currentIssueSeq()),
   };
@@ -108,7 +109,7 @@ export async function mountFilterBar(root) {
     else if (f.mode === 'compare') renderComparePanel(panel, f);
   };
 
-  store.subscribe((k) => { if (k === 'filter') refresh(); });
+  store.subscribe('filter', refresh);
   refresh();
 }
 

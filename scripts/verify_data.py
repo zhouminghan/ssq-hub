@@ -20,6 +20,7 @@ from _paths import (
     SOURCE_STATE_FILE,
     STATS_FILE,
 )
+from _utils import load_json
 from calc_all import calc_stats
 from manifest import build_manifest, load_history_strict, verify_history_against_baseline
 
@@ -79,11 +80,6 @@ def fail(message: str) -> None:
 def warn(message: str) -> None:
     warnings.append(message)
     print(f"  ⚠️  {message}")
-
-
-def load_json(path: str):
-    with open(path, encoding="utf-8") as file:
-        return json.load(file)
 
 
 def verify_history_files():

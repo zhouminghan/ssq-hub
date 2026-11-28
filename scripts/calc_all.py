@@ -22,11 +22,16 @@ from manifest import (
     utc_now,
     verify_history_against_baseline,
 )
-
-
-def load_history():
-    """从按年文件合并加载全部历史数据"""
-    return load_history_strict()
+from schema import (
+    BLUE_MAX,
+    BLUE_MIN,
+    RED_COUNT,
+    RED_MAX,
+    RED_MIN,
+    SMALL_MAX,
+    ZONE1_MAX,
+    ZONE2_MAX,
+)
 
 
 def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
@@ -57,7 +62,7 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
 
     # 遗漏（距今 N 期未出，0 = 上一期出过）
     red_missing = {}
-    for ball in range(1, 34):
+    for ball in range(RED_MIN, RED_MAX + 1):
         miss = total
         for i, d in enumerate(reversed(draws)):
             if ball in d['red']:
@@ -66,7 +71,7 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
         red_missing[ball] = miss
 
     blue_missing = {}
-    for ball in range(1, 17):
+    for ball in range(BLUE_MIN, BLUE_MAX + 1):
         miss = total
         for i, d in enumerate(reversed(draws)):
             if ball == d['blue']:
@@ -76,19 +81,19 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
 
     # ── 每号画像（号码 → 历史最长遗漏 + 那期 + 最近 5 次出现）──
     # 一次正向遍历，O(N)；同时累计每号最长遗漏与最近出现期号队列
-    red_max_miss = {n: 0 for n in range(1, 34)}
-    red_max_miss_issue = {n: '' for n in range(1, 34)}
-    red_streak = {n: 0 for n in range(1, 34)}
-    red_recent5 = {n: [] for n in range(1, 34)}
+    red_max_miss = {n: 0 for n in range(RED_MIN, RED_MAX + 1)}
+    red_max_miss_issue = {n: '' for n in range(RED_MIN, RED_MAX + 1)}
+    red_streak = {n: 0 for n in range(RED_MIN, RED_MAX + 1)}
+    red_recent5 = {n: [] for n in range(RED_MIN, RED_MAX + 1)}
 
-    blue_max_miss = {n: 0 for n in range(1, 17)}
-    blue_max_miss_issue = {n: '' for n in range(1, 17)}
-    blue_streak = {n: 0 for n in range(1, 17)}
-    blue_recent5 = {n: [] for n in range(1, 17)}
+    blue_max_miss = {n: 0 for n in range(BLUE_MIN, BLUE_MAX + 1)}
+    blue_max_miss_issue = {n: '' for n in range(BLUE_MIN, BLUE_MAX + 1)}
+    blue_streak = {n: 0 for n in range(BLUE_MIN, BLUE_MAX + 1)}
+    blue_recent5 = {n: [] for n in range(BLUE_MIN, BLUE_MAX + 1)}
 
     for d in draws:
         red_set = set(d['red'])
-        for n in range(1, 34):
+        for n in range(RED_MIN, RED_MAX + 1):
             if n in red_set:
                 if red_streak[n] > red_max_miss[n]:
                     red_max_miss[n] = red_streak[n]
@@ -101,7 +106,7 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
                 red_streak[n] += 1
 
         b = d['blue']
-        for n in range(1, 17):
+        for n in range(BLUE_MIN, BLUE_MAX + 1):
             if n == b:
                 if blue_streak[n] > blue_max_miss[n]:
                     blue_max_miss[n] = blue_streak[n]
@@ -114,17 +119,17 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
                 blue_streak[n] += 1
 
     # 末尾兜底：当前未出的"挂着"的 streak 也要参与最长比对
-    for n in range(1, 34):
+    for n in range(RED_MIN, RED_MAX + 1):
         if red_streak[n] > red_max_miss[n]:
             red_max_miss[n] = red_streak[n]
             red_max_miss_issue[n] = ''
-    for n in range(1, 17):
+    for n in range(BLUE_MIN, BLUE_MAX + 1):
         if blue_streak[n] > blue_max_miss[n]:
             blue_max_miss[n] = blue_streak[n]
             blue_max_miss_issue[n] = ''
 
     red_per_number = {}
-    for n in range(1, 34):
+    for n in range(RED_MIN, RED_MAX + 1):
         key = str(n).zfill(2)
         red_per_number[key] = {
             'freq_global': red_freq_global.get(n, 0),
@@ -137,7 +142,7 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
         }
 
     blue_per_number = {}
-    for n in range(1, 17):
+    for n in range(BLUE_MIN, BLUE_MAX + 1):
         key = str(n).zfill(2)
         blue_per_number[key] = {
             'freq_global': blue_freq_global.get(n, 0),
@@ -155,16 +160,16 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
     ac_dist = Counter()
     for d in recent_100:
         rs = sorted(d['red'])
-        if any(rs[i + 1] - rs[i] == 1 for i in range(5)):
+        if any(rs[i + 1] - rs[i] == 1 for i in range(RED_COUNT - 1)):
             consec_count += 1
         tails = [r % 10 for r in rs]
         if len(set(tails)) < len(tails):
             same_tail_count += 1
         diffs = set()
-        for i in range(6):
-            for j in range(i + 1, 6):
+        for i in range(RED_COUNT):
+            for j in range(i + 1, RED_COUNT):
                 diffs.add(rs[j] - rs[i])
-        ac = len(diffs) - 5
+        ac = len(diffs) - (RED_COUNT - 1)
         ac_dist[ac] += 1
 
     n100 = len(recent_100)
@@ -184,9 +189,9 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
     z1 = z2 = z3 = odd = even = small = big = 0
     for d in recent_50:
         for r in d['red']:
-            if r <= 11:
+            if r <= ZONE1_MAX:
                 z1 += 1
-            elif r <= 22:
+            elif r <= ZONE2_MAX:
                 z2 += 1
             else:
                 z3 += 1
@@ -194,19 +199,19 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
                 odd += 1
             else:
                 even += 1
-            if r <= 16:
+            if r <= SMALL_MAX:
                 small += 1
             else:
                 big += 1
 
     def fmt(values):
         return {str(key).zfill(2): value for key, value in sorted(values.items())}
-    red_freq_global_full = {str(n).zfill(2): red_freq_global.get(n, 0) for n in range(1, 34)}
-    blue_freq_global_full = {str(n).zfill(2): blue_freq_global.get(n, 0) for n in range(1, 17)}
-    red_freq_50_full = {str(n).zfill(2): red_freq_50.get(n, 0) for n in range(1, 34)}
-    blue_freq_50_full = {str(n).zfill(2): blue_freq_50.get(n, 0) for n in range(1, 17)}
-    red_freq_100_full = {str(n).zfill(2): red_freq_100.get(n, 0) for n in range(1, 34)}
-    blue_freq_100_full = {str(n).zfill(2): blue_freq_100.get(n, 0) for n in range(1, 17)}
+    red_freq_global_full = {str(n).zfill(2): red_freq_global.get(n, 0) for n in range(RED_MIN, RED_MAX + 1)}
+    blue_freq_global_full = {str(n).zfill(2): blue_freq_global.get(n, 0) for n in range(BLUE_MIN, BLUE_MAX + 1)}
+    red_freq_50_full = {str(n).zfill(2): red_freq_50.get(n, 0) for n in range(RED_MIN, RED_MAX + 1)}
+    blue_freq_50_full = {str(n).zfill(2): blue_freq_50.get(n, 0) for n in range(BLUE_MIN, BLUE_MAX + 1)}
+    red_freq_100_full = {str(n).zfill(2): red_freq_100.get(n, 0) for n in range(RED_MIN, RED_MAX + 1)}
+    blue_freq_100_full = {str(n).zfill(2): blue_freq_100.get(n, 0) for n in range(BLUE_MIN, BLUE_MAX + 1)}
 
     return {
         'schema_version': SCHEMA_VERSION,
@@ -239,7 +244,7 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
 
 
 def main():
-    draws = load_history()
+    draws = load_history_strict()
     baseline_errors = verify_history_against_baseline(draws)
     if baseline_errors:
         raise SystemExit('❌ 历史数据保护检查失败: ' + '; '.join(baseline_errors))

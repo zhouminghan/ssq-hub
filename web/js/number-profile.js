@@ -7,9 +7,7 @@
 import { h, qs, clear } from './utils/dom.js';
 import { loadStats } from './data-loader.js';
 import { pad2 } from './utils/format.js';
-
-const RED_MAX = 33;
-const BLUE_MAX = 16;
+import { BLUE_MAX, RED_MAX } from './domain.js';
 
 let mounted = false;
 let rootEl = null;

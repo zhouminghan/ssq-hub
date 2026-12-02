@@ -1,23 +1,23 @@
 {
   "schema_version": "2.0.0",
   "pipeline_version": "2.0.0",
-  "generated_at": "2026-11-29T21:40:38Z",
+  "generated_at": "2026-12-02T12:25:05Z",
   "source": "500彩票网",
   "latest_draw": {
-    "issue": "2026137",
-    "date": "2026-11-29",
+    "issue": "2026138",
+    "date": "2026-12-01",
     "red": [
       2,
-      7,
-      9,
-      12,
-      18,
-      29
+      14,
+      19,
+      21,
+      24,
+      27
     ],
-    "blue": 12
+    "blue": 10
   },
-  "latest_issue": "2026137",
-  "latest_date": "2026-11-29",
-  "updated": "2026-11-29",
-  "total": 3534
+  "latest_issue": "2026138",
+  "latest_date": "2026-12-01",
+  "updated": "2026-12-01",
+  "total": 3535
 }

@@ -4,6 +4,35 @@ import { pad2, issueYear, issueSeq } from './utils/format.js';
 import { BLUE_MAX, RED_MAX, structure } from './domain.js';
 import { showProfile } from './number-profile.js';
 
+function appendBallCells(cells, miss, color, max, hotThreshold, hit) {
+  const label = color === 'red' ? '红球' : '蓝球';
+  for (let n = 1; n <= max; n++) {
+    if (hit(n)) {
+      miss[n] = 0;
+      cells.push(
+        h(`td.col-${color}.hit`, {
+          dataset: { ball: n, color },
+          title: `${label} ${pad2(n)}，本期命中`,
+        }, [
+          h(`span.ball.${color}`, null, pad2(n)),
+        ]),
+      );
+    } else {
+      miss[n]++;
+      const value = miss[n];
+      cells.push(
+        h('td', {
+          class: value >= hotThreshold ? `col-${color} miss-hot` : `col-${color}`,
+          dataset: { ball: n, color },
+          title: `${label} ${pad2(n)}，遗漏 ${value} 期`,
+        }, [
+          h('span.miss', null, value),
+        ]),
+      );
+    }
+  }
+}
+
 /**
  * 渲染走势表
  * @param {HTMLTableElement} table
@@ -99,61 +128,8 @@ export function renderTrend(table, draws, opts = {}) {
     }
     cells.push(issueCell);
 
-    // 红球 1..33
-    for (let n = 1; n <= RED_MAX; n++) {
-      if (redSet.has(n)) {
-        redMiss[n] = 0;
-        cells.push(
-          h('td.col-red.hit', {
-            dataset: { ball: n, color: 'red' },
-            title: `红球 ${pad2(n)}，本期命中`,
-          }, [
-            h('span.ball.red', null, pad2(n)),
-          ]),
-        );
-      } else {
-        redMiss[n]++;
-        const m = redMiss[n];
-        const cls = m >= 30 ? 'col-red miss-hot' : 'col-red';
-        cells.push(
-          h('td', {
-            class: cls,
-            dataset: { ball: n, color: 'red' },
-            title: `红球 ${pad2(n)}，遗漏 ${m} 期`,
-          }, [
-            m > 0 ? h('span.miss', null, m) : '',
-          ]),
-        );
-      }
-    }
-
-    // 蓝球 1..16
-    for (let n = 1; n <= BLUE_MAX; n++) {
-      if (blue === n) {
-        blueMiss[n] = 0;
-        cells.push(
-          h('td.col-blue.hit', {
-            dataset: { ball: n, color: 'blue' },
-            title: `蓝球 ${pad2(n)}，本期命中`,
-          }, [
-            h('span.ball.blue', null, pad2(n)),
-          ]),
-        );
-      } else {
-        blueMiss[n]++;
-        const m = blueMiss[n];
-        const cls = m >= BLUE_MAX ? 'col-blue miss-hot' : 'col-blue';
-        cells.push(
-          h('td', {
-            class: cls,
-            dataset: { ball: n, color: 'blue' },
-            title: `蓝球 ${pad2(n)}，遗漏 ${m} 期`,
-          }, [
-            m > 0 ? h('span.miss', null, m) : '',
-          ]),
-        );
-      }
-    }
+    appendBallCells(cells, redMiss, 'red', RED_MAX, 30, (n) => redSet.has(n));
+    appendBallCells(cells, blueMiss, 'blue', BLUE_MAX, BLUE_MAX, (n) => blue === n);
 
     // 辅助列：和值 / 跨度 / 大小形态 / 大小比 / 奇偶形态 / 奇偶比 / 质合形态 / 质合比
     cells.push(h('td.col-aux', null, [h('span.sum-val', null, struct.sum)]));

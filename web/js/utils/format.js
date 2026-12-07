@@ -45,6 +45,7 @@ export function nextIssue(latestIssue, idx, nextDate = null) {
 export function nextDrawDate(latestDate, pauseWindows = []) {
   // 用本地 midnight 解析，避免 `new Date('YYYY-MM-DD')` 解析为 UTC midnight
   // 导致非 UTC+8 时区 getDate()/getDay() 差一天
+  if (typeof latestDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(latestDate)) return '';
   const [y, m, d] = latestDate.split('-').map(Number);
   const nextDay = new Date(y, m - 1, d);
 

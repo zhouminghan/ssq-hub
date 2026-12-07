@@ -16,6 +16,7 @@ let bodyEl = null;
 let cachedStats = null;
 let lastTrigger = null;
 let closeTimer = null;
+let profileToken = 0;
 
 /**
  * 在 document.body 挂载抽屉容器（仅一次）
@@ -82,6 +83,7 @@ export function mountNumberProfile() {
  */
 export async function showProfile(color, num) {
   if (!mounted) mountNumberProfile();
+  const token = ++profileToken;
   if (closeTimer) {
     clearTimeout(closeTimer);
     closeTimer = null;
@@ -99,8 +101,10 @@ export async function showProfile(color, num) {
 
   try {
     if (!cachedStats) cachedStats = await loadStats();
+    if (token !== profileToken) return;
     renderBody(color, num, cachedStats);
   } catch (err) {
+    if (token !== profileToken) return;
     clear(bodyEl);
     bodyEl.appendChild(
       h('div.np-error', null, `加载失败：${err.message || err}`),

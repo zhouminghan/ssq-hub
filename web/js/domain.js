@@ -14,27 +14,40 @@ const RED_PRIMES = new Set([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]);
 /** 计算红球结构特征（和值 / 跨度 / 奇偶 / 大小 / 三区分布 / 质合 / 各类形态） */
 export function structure(red) {
   const sorted = [...red].sort((a, b) => a - b);
-  const sum = sorted.reduce((a, b) => a + b, 0);
-  const span = sorted[sorted.length - 1] - sorted[0];
+  let sum = 0;
+  let odd = 0;
+  let small = 0;
+  let prime = 0;
+  let z1 = 0;
+  let z2 = 0;
+  const bigSmallShape = [];
+  const oddEvenShape = [];
+  const primeShape = [];
 
-  const odd = sorted.filter((n) => n % 2 === 1).length;
+  for (const n of sorted) {
+    sum += n;
+    if (n % 2 === 1) odd++;
+    if (n <= SMALL_MAX) small++;
+    if (RED_PRIMES.has(n)) prime++;
+    if (n <= ZONE1_MAX) z1++;
+    else if (n <= ZONE2_MAX) z2++;
+    bigSmallShape.push(n <= SMALL_MAX ? '小' : '大');
+    oddEvenShape.push(n % 2 === 1 ? '奇' : '偶');
+    primeShape.push(RED_PRIMES.has(n) ? '质' : '合');
+  }
+
   const even = RED_COUNT - odd;
-  const small = sorted.filter((n) => n <= SMALL_MAX).length;
   const big = RED_COUNT - small;
-  const prime = sorted.filter((n) => RED_PRIMES.has(n)).length;
   const composite = RED_COUNT - prime;
-  const z1 = sorted.filter((n) => n <= ZONE1_MAX).length;
-  const z2 = sorted.filter((n) => n > ZONE1_MAX && n <= ZONE2_MAX).length;
-  const z3 = sorted.filter((n) => n > ZONE2_MAX).length;
-
-  const bigSmallShape = sorted.map((n) => (n <= SMALL_MAX ? '小' : '大')).join('');
-  const oddEvenShape = sorted.map((n) => (n % 2 === 1 ? '奇' : '偶')).join('');
-  const primeShape = sorted.map((n) => (RED_PRIMES.has(n) ? '质' : '合')).join('');
+  const z3 = RED_COUNT - z1 - z2;
 
   return {
-    sum, span,
+    sum,
+    span: sorted[sorted.length - 1] - sorted[0],
     odd, even, small, big, prime, composite,
     zone: `${z1}:${z2}:${z3}`, z1, z2, z3,
-    bigSmallShape, oddEvenShape, primeShape,
+    bigSmallShape: bigSmallShape.join(''),
+    oddEvenShape: oddEvenShape.join(''),
+    primeShape: primeShape.join(''),
   };
 }

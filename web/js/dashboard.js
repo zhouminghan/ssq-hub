@@ -4,9 +4,13 @@ import { pad2 } from './utils/format.js';
 import { showProfile } from './number-profile.js';
 
 function daysSince(dateText) {
-  const then = new Date(`${dateText}T00:00:00+08:00`).getTime();
-  if (!Number.isFinite(then)) return null;
-  return Math.max(0, Math.floor((Date.now() - then) / 86_400_000));
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateText));
+  if (!match) return null;
+  const then = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  // 中国无夏令时（固定 UTC+8），用 UTC 视角还原“北京时间今天”的日历日。
+  const chinaNow = new Date(Date.now() + 8 * 3_600_000);
+  const today = Date.UTC(chinaNow.getUTCFullYear(), chinaNow.getUTCMonth(), chinaNow.getUTCDate());
+  return Math.max(0, Math.round((today - then) / 86_400_000));
 }
 
 function formatDate(dateText) {

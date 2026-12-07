@@ -90,6 +90,16 @@ function tableNode(header, rows) {
   }, table);
 }
 
+function chartFigure(ariaLabel, title, subtitle, content) {
+  return h('figure.note-chart', { 'aria-label': ariaLabel }, [
+    h('figcaption', null, [
+      h('strong', null, title),
+      h('span', null, subtitle),
+    ]),
+    content,
+  ]);
+}
+
 function probabilityChart() {
   /** @type {Array<[string, number, string]>} */
   const rows = [
@@ -112,25 +122,19 @@ function probabilityChart() {
       h('span.prize-value', null, fractionNode('1', String(oneIn))),
     ]));
   });
-  return h('figure.note-chart', {
-    'aria-label': '各奖级理论中奖概率，使用对数长度比较，一等奖约一千七百七十二万分之一',
-  }, [
-    h('figcaption', null, [
-      h('strong', null, '各奖级理论概率'),
-      h('span', null, '条形长度使用对数刻度；金额概率仍以右侧真实数值为准'),
-    ]),
+  return chartFigure(
+    '各奖级理论中奖概率，使用对数长度比较，一等奖约一千七百七十二万分之一',
+    '各奖级理论概率',
+    '条形长度使用对数刻度；金额概率仍以右侧真实数值为准',
     chart,
-  ]);
+  );
 }
 
 function expectationChart() {
-  return h('figure.note-chart', {
-    'aria-label': '每注两元的近似期望拆分：约一元形成期望奖金，约一元对应非奖金部分，期望净结果约为负一元',
-  }, [
-    h('figcaption', null, [
-      h('strong', null, '每注 2 元的近似期望'),
-      h('span', null, '按约 50% 理论返奖率做宏观拆分，不代表某一期结果'),
-    ]),
+  return chartFigure(
+    '每注两元的近似期望拆分：约一元形成期望奖金，约一元对应非奖金部分，期望净结果约为负一元',
+    '每注 2 元的近似期望',
+    '按约 50% 理论返奖率做宏观拆分，不代表某一期结果',
     h('div.expectation-chart', null, [
       h('div.expectation-total', null, [
         h('span', null, '单注价格'),
@@ -157,17 +161,14 @@ function expectationChart() {
         h('strong', null, '-1.00 元 / 注'),
       ]),
     ]),
-  ]);
+  );
 }
 
 function combinationTreeChart() {
-  return h('figure.note-chart', {
-    'aria-label': '组合树：33 个红球选 6 个有 1107568 种，16 个蓝球选 1 个有 16 种，相乘得到 17721088 种完整号码',
-  }, [
-    h('figcaption', null, [
-      h('strong', null, '红球组合与蓝球选择相乘'),
-      h('span', null, '每一注都由一个红球组合和一个蓝球共同确定'),
-    ]),
+  return chartFigure(
+    '组合树：33 个红球选 6 个有 1107568 种，16 个蓝球选 1 个有 16 种，相乘得到 17721088 种完整号码',
+    '红球组合与蓝球选择相乘',
+    '每一注都由一个红球组合和一个蓝球共同确定',
     h('div.combination-flow', null, [
       h('div.combination-node.red', null, [
         h('span', null, '红球组合'),
@@ -187,7 +188,7 @@ function combinationTreeChart() {
         h('code', null, '种组合'),
       ]),
     ]),
-  ]);
+  );
 }
 
 function chartNode(name) {

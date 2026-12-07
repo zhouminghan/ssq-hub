@@ -16,14 +16,24 @@ const CDN_TIMEOUT = 8_000;
 // 这里给一个稳定备份：jsdelivr 用的是 GitHub raw + 它自己的全球 CDN
 const CDN_BASE = 'https://cdn.jsdelivr.net/gh/zhouminghan/ssq-hub@main/web/data';
 
-const yearCache = new Map(); // year -> {data, time}
+const ttlCache = new Map(); // key -> {data, time}
 const CACHE_TTL = 5 * 60 * 1000; // 5 分钟（内存缓存有效期）
-let indexCache = null;
-let indexCacheTime = 0;
-let latestCache = null;
-let latestCacheTime = 0;
-let statsCache = null;
-let statsCacheTime = 0;
+const MISS = Symbol('miss');
+
+function readTtl(key, cacheBuster) {
+  const entry = ttlCache.get(key);
+  if (entry && !cacheBuster && Date.now() - entry.time < CACHE_TTL) return entry.data;
+  return MISS;
+}
+
+async function loadTtl(key, relPath, cacheBuster) {
+  const cached = readTtl(key, cacheBuster);
+  if (cached !== MISS) return cached;
+  const data = await fetchJson(relPath, cacheBuster);
+  ttlCache.set(key, { data, time: Date.now() });
+  return data;
+}
+
 let pauseWindowsCache = null;
 let pauseWindowsCacheTime = 0;
 
@@ -153,50 +163,23 @@ export function getDataLoadState() {
 
 /** 加载 history_index.json（5 分钟 TTL） */
 export async function loadIndex(cacheBuster) {
-  const now = Date.now();
-  if (indexCache && !cacheBuster && (now - indexCacheTime) < CACHE_TTL) {
-    return indexCache;
-  }
-  indexCache = await fetchJson('history_index.json', cacheBuster);
-  indexCacheTime = now;
-  return indexCache;
+  return loadTtl('index', 'history_index.json', cacheBuster);
 }
 
 /** 加载某年的全部开奖数据（5 分钟 TTL，传 cacheBuster 强制刷新） */
 export async function loadYear(year, cacheBuster) {
   const y = String(year);
-  const now = Date.now();
-  if (yearCache.has(y)) {
-    const entry = yearCache.get(y);
-    if (!cacheBuster && (now - entry.time) < CACHE_TTL) {
-      return entry.data;
-    }
-  }
-  const draws = await fetchJson(`history/${y}.json`, cacheBuster);
-  yearCache.set(y, { data: draws, time: now });
-  return draws;
+  return loadTtl(`year:${y}`, `history/${y}.json`, cacheBuster);
 }
 
 /** 加载 latest.json（5 分钟 TTL） */
 export async function loadLatest(cacheBuster) {
-  const now = Date.now();
-  if (latestCache && !cacheBuster && (now - latestCacheTime) < CACHE_TTL) {
-    return latestCache;
-  }
-  latestCache = await fetchJson('latest.json', cacheBuster);
-  latestCacheTime = now;
-  return latestCache;
+  return loadTtl('latest', 'latest.json', cacheBuster);
 }
 
 /** 加载 stats.json（每号画像 + 全局/近 N 频次/遗漏，5 分钟 TTL） */
 export async function loadStats() {
-  const now = Date.now();
-  if (statsCache && (now - statsCacheTime) < CACHE_TTL) {
-    return statsCache;
-  }
-  statsCache = await fetchJson('stats.json');
-  statsCacheTime = now;
-  return statsCache;
+  return loadTtl('stats', 'stats.json');
 }
 
 /** Load pause windows and expose whether the estimate can be verified. */
@@ -228,17 +211,18 @@ export async function loadPauseWindowsState() {
  * 返回按时间升序排列的 draws[]
  */
 export async function loadRecent(n) {
+  if (!Number.isFinite(n) || n <= 0) return [];
   const idx = await loadIndex();
-  const yearsDesc = idx.years.map((y) => y.year).sort((a, b) => Number(b) - Number(a));
-  const buckets = [];
+  const yearsDesc = [...idx.years].sort((a, b) => Number(b.year) - Number(a.year));
+  const needed = [];
   let total = 0;
-  for (const y of yearsDesc) {
-    const draws = await loadYear(y);
-    buckets.unshift(draws);
-    total += draws.length;
+  for (const entry of yearsDesc) {
+    needed.push(entry);
+    total += Number(entry.count);
     if (total >= n) break;
   }
-  const all = buckets.flat();
+  const buckets = await Promise.all(needed.map((entry) => loadYear(entry.year)));
+  const all = buckets.flat().sort((a, b) => a.issue.localeCompare(b.issue));
   return all.slice(-n);
 }
 

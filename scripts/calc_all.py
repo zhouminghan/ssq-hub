@@ -34,6 +34,59 @@ from schema import (
 )
 
 
+def _per_number_profile(draws, ball_min, ball_max, blue, freq_global, freq_50, freq_100):
+    """Compute current/max omission and the per-number profile for one ball color."""
+    total = len(draws)
+    hits = [{draw['blue']} if blue else set(draw['red']) for draw in draws]
+
+    missing = {}
+    for ball in range(ball_min, ball_max + 1):
+        miss = total
+        for i, hit in enumerate(reversed(hits)):
+            if ball in hit:
+                miss = i
+                break
+        missing[ball] = miss
+
+    max_miss = {n: 0 for n in range(ball_min, ball_max + 1)}
+    max_miss_issue = {n: '' for n in range(ball_min, ball_max + 1)}
+    streak = {n: 0 for n in range(ball_min, ball_max + 1)}
+    recent5 = {n: [] for n in range(ball_min, ball_max + 1)}
+
+    for draw, hit in zip(draws, hits, strict=False):
+        for n in range(ball_min, ball_max + 1):
+            if n in hit:
+                if streak[n] > max_miss[n]:
+                    max_miss[n] = streak[n]
+                    max_miss_issue[n] = draw['issue']
+                streak[n] = 0
+                recent5[n].append(draw['issue'])
+                if len(recent5[n]) > 5:
+                    recent5[n].pop(0)
+            else:
+                streak[n] += 1
+
+    # 末尾兜底：当前未出的"挂着"的 streak 也要参与最长比对
+    for n in range(ball_min, ball_max + 1):
+        if streak[n] > max_miss[n]:
+            max_miss[n] = streak[n]
+            max_miss_issue[n] = ''
+
+    per_number = {}
+    for n in range(ball_min, ball_max + 1):
+        key = str(n).zfill(2)
+        per_number[key] = {
+            'freq_global': freq_global.get(n, 0),
+            'freq_50': freq_50.get(n, 0),
+            'freq_100': freq_100.get(n, 0),
+            'current_miss': missing[n],
+            'max_miss': max_miss[n],
+            'max_miss_issue': max_miss_issue[n],
+            'recent_5_issues': list(reversed(recent5[n])),
+        }
+    return missing, per_number
+
+
 def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
     total = len(draws)
 
@@ -60,99 +113,14 @@ def calc_stats(draws, generated_at=None, source='Public lottery issue records'):
             red_freq_100[r] += 1
         blue_freq_100[d['blue']] += 1
 
-    # 遗漏（距今 N 期未出，0 = 上一期出过）
-    red_missing = {}
-    for ball in range(RED_MIN, RED_MAX + 1):
-        miss = total
-        for i, d in enumerate(reversed(draws)):
-            if ball in d['red']:
-                miss = i
-                break
-        red_missing[ball] = miss
-
-    blue_missing = {}
-    for ball in range(BLUE_MIN, BLUE_MAX + 1):
-        miss = total
-        for i, d in enumerate(reversed(draws)):
-            if ball == d['blue']:
-                miss = i
-                break
-        blue_missing[ball] = miss
-
-    # ── 每号画像（号码 → 历史最长遗漏 + 那期 + 最近 5 次出现）──
-    # 一次正向遍历，O(N)；同时累计每号最长遗漏与最近出现期号队列
-    red_max_miss = {n: 0 for n in range(RED_MIN, RED_MAX + 1)}
-    red_max_miss_issue = {n: '' for n in range(RED_MIN, RED_MAX + 1)}
-    red_streak = {n: 0 for n in range(RED_MIN, RED_MAX + 1)}
-    red_recent5 = {n: [] for n in range(RED_MIN, RED_MAX + 1)}
-
-    blue_max_miss = {n: 0 for n in range(BLUE_MIN, BLUE_MAX + 1)}
-    blue_max_miss_issue = {n: '' for n in range(BLUE_MIN, BLUE_MAX + 1)}
-    blue_streak = {n: 0 for n in range(BLUE_MIN, BLUE_MAX + 1)}
-    blue_recent5 = {n: [] for n in range(BLUE_MIN, BLUE_MAX + 1)}
-
-    for d in draws:
-        red_set = set(d['red'])
-        for n in range(RED_MIN, RED_MAX + 1):
-            if n in red_set:
-                if red_streak[n] > red_max_miss[n]:
-                    red_max_miss[n] = red_streak[n]
-                    red_max_miss_issue[n] = d['issue']
-                red_streak[n] = 0
-                red_recent5[n].append(d['issue'])
-                if len(red_recent5[n]) > 5:
-                    red_recent5[n].pop(0)
-            else:
-                red_streak[n] += 1
-
-        b = d['blue']
-        for n in range(BLUE_MIN, BLUE_MAX + 1):
-            if n == b:
-                if blue_streak[n] > blue_max_miss[n]:
-                    blue_max_miss[n] = blue_streak[n]
-                    blue_max_miss_issue[n] = d['issue']
-                blue_streak[n] = 0
-                blue_recent5[n].append(d['issue'])
-                if len(blue_recent5[n]) > 5:
-                    blue_recent5[n].pop(0)
-            else:
-                blue_streak[n] += 1
-
-    # 末尾兜底：当前未出的"挂着"的 streak 也要参与最长比对
-    for n in range(RED_MIN, RED_MAX + 1):
-        if red_streak[n] > red_max_miss[n]:
-            red_max_miss[n] = red_streak[n]
-            red_max_miss_issue[n] = ''
-    for n in range(BLUE_MIN, BLUE_MAX + 1):
-        if blue_streak[n] > blue_max_miss[n]:
-            blue_max_miss[n] = blue_streak[n]
-            blue_max_miss_issue[n] = ''
-
-    red_per_number = {}
-    for n in range(RED_MIN, RED_MAX + 1):
-        key = str(n).zfill(2)
-        red_per_number[key] = {
-            'freq_global': red_freq_global.get(n, 0),
-            'freq_50': red_freq_50.get(n, 0),
-            'freq_100': red_freq_100.get(n, 0),
-            'current_miss': red_missing[n],
-            'max_miss': red_max_miss[n],
-            'max_miss_issue': red_max_miss_issue[n],
-            'recent_5_issues': list(reversed(red_recent5[n])),
-        }
-
-    blue_per_number = {}
-    for n in range(BLUE_MIN, BLUE_MAX + 1):
-        key = str(n).zfill(2)
-        blue_per_number[key] = {
-            'freq_global': blue_freq_global.get(n, 0),
-            'freq_50': blue_freq_50.get(n, 0),
-            'freq_100': blue_freq_100.get(n, 0),
-            'current_miss': blue_missing[n],
-            'max_miss': blue_max_miss[n],
-            'max_miss_issue': blue_max_miss_issue[n],
-            'recent_5_issues': list(reversed(blue_recent5[n])),
-        }
+    red_missing, red_per_number = _per_number_profile(
+        draws, RED_MIN, RED_MAX, blue=False,
+        freq_global=red_freq_global, freq_50=red_freq_50, freq_100=red_freq_100,
+    )
+    blue_missing, blue_per_number = _per_number_profile(
+        draws, BLUE_MIN, BLUE_MAX, blue=True,
+        freq_global=blue_freq_global, freq_50=blue_freq_50, freq_100=blue_freq_100,
+    )
 
     # ── 连号 / 同尾 / AC 值（最近 100 期）──
     consec_count = 0

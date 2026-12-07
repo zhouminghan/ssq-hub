@@ -111,12 +111,10 @@ body {
   transition: color var(--transition-fast), background var(--transition-fast);
 }
 
-.app-nav-item:hover {
-  color: var(--text);
-  background: var(--bg-soft);
-}
-
-.app-nav-item.active {
+.app-nav-item:hover,
+.app-nav-item.active,
+.theme-item:hover,
+.theme-item.active {
   color: var(--text);
   background: var(--bg-soft);
 }
@@ -162,7 +160,8 @@ body {
 }
 
 .github-link span,
-#theme-label {
+#theme-label,
+.overview-scale {
   display: none;
 }
 
@@ -216,12 +215,6 @@ body {
   text-align: left;
 }
 
-.theme-item:hover,
-.theme-item.active {
-  color: var(--text);
-  background: var(--bg-soft);
-}
-
 .theme-check {
   color: var(--primary);
   opacity: 0;
@@ -265,10 +258,6 @@ body {
   font-size: 15px;
   font-weight: 720;
   font-variant-numeric: tabular-nums;
-}
-
-.overview-scale {
-  display: none;
 }
 
 .overview-next {
@@ -403,16 +392,10 @@ body {
   background: var(--danger);
 }
 
-.main-region {
-  min-height: 0;
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-}
-
 .trend-view,
 .insights-view,
-.notes-view {
+.notes-view,
+.main-region {
   min-height: 0;
   flex: 1 1 0;
   display: flex;

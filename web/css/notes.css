@@ -471,7 +471,8 @@
   border-radius: inherit;
 }
 
-.prize-fill.red {
+.prize-fill.red,
+.expectation-prize {
   background: linear-gradient(90deg, var(--red-deep), var(--red));
 }
 
@@ -589,10 +590,6 @@
   border-radius: 5px;
 }
 
-.expectation-prize {
-  background: linear-gradient(90deg, var(--red-deep), var(--red));
-}
-
 .expectation-other {
   background: linear-gradient(90deg, var(--gold), var(--warning));
 }
@@ -696,7 +693,8 @@
     font-size: 23px;
   }
 
-  .note-summary {
+  .note-summary,
+  .combination-node strong {
     font-size: 12px;
   }
 
@@ -738,7 +736,4 @@
     padding: 10px 6px;
   }
 
-  .combination-node strong {
-    font-size: 12px;
-  }
 }

@@ -91,7 +91,7 @@ export function initTheme() {
     trigger.setAttribute('aria-expanded', String(!open));
     dropdown.classList.toggle('open', !open);
     if (!open) {
-      requestAnimationFrame(() => menu.querySelector('.theme-item.active')?.focus());
+      menu.querySelector('.theme-item.active')?.focus();
     }
   });
 

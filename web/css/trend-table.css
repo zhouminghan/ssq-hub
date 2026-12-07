@@ -103,7 +103,9 @@
   vertical-align: middle;
 }
 
-.trend-table tbody tr:hover td {
+.trend-table tbody tr:hover td,
+.trend-table tbody tr:hover td.col-issue,
+.trend-table tbody tr:hover td.col-aux {
   background: var(--bg-warm);
 }
 
@@ -122,20 +124,12 @@
   isolation: isolate;
 }
 
-.trend-table tbody tr:hover td.col-issue {
-  background: var(--bg-warm);
-}
-
 .trend-table tbody td.col-aux {
   min-width: 54px;
   padding: 0 5px;
   color: var(--text-2);
   background: var(--bg-aux);
   white-space: nowrap;
-}
-
-.trend-table tbody tr:hover td.col-aux {
-  background: var(--bg-warm);
 }
 
 .trend-table .ball {

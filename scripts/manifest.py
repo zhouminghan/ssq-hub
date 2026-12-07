@@ -121,15 +121,23 @@ def resolve_source_label(default: str = "Public lottery issue records") -> str:
     return " + ".join(sources) if sources else default
 
 
-def build_manifest(draws: list[dict], source: str | None = None) -> dict:
-    source = source or resolve_source_label()
+def group_draws_by_year(draws: list[dict]) -> dict[str, list[dict]]:
     by_year: dict[str, list[dict]] = defaultdict(list)
     for draw in draws:
         by_year[draw["date"][:4]].append(draw)
+    return {
+        year: sorted(rows, key=lambda item: item["issue"])
+        for year, rows in by_year.items()
+    }
+
+
+def build_manifest(draws: list[dict], source: str | None = None) -> dict:
+    source = source or resolve_source_label()
+    by_year = group_draws_by_year(draws)
 
     years = []
     for year in sorted(by_year):
-        year_draws = sorted(by_year[year], key=lambda item: item["issue"])
+        year_draws = by_year[year]
         years.append({
             "year": year,
             "count": len(year_draws),

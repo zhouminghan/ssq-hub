@@ -6,6 +6,7 @@ name: 🌐 部署到 GitHub Pages
     paths:
       - 'web/**'
       - '!web/data/**'
+      - 'scripts/build.mjs'
       - '.github/workflows/deploy-pages.yml'
   workflow_run:
     workflows:
@@ -113,6 +114,20 @@ jobs:
         if: steps.gate.outputs.need_deploy == 'true'
         run: python scripts/verify_data.py
 
+      - name: 🟢 配置 Node
+        if: steps.gate.outputs.need_deploy == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 📦 安装构建工具
+        if: steps.gate.outputs.need_deploy == 'true'
+        run: npm install --no-save esbuild
+
+      - name: 🏗️ 构建压缩产物
+        if: steps.gate.outputs.need_deploy == 'true'
+        run: node scripts/build.mjs
+
       - name: ⚙️ 配置 Pages
         if: steps.gate.outputs.need_deploy == 'true'
         uses: actions/configure-pages@v6
@@ -121,14 +136,14 @@ jobs:
         if: steps.gate.outputs.need_deploy == 'true'
         run: |
           STAMP=$(date -u +'%Y%m%d%H%M')
-          sed -i "s/?v=[0-9]*\"/?v=$STAMP\"/g" web/index.html
+          sed -i "s/?v=[0-9]*\"/?v=$STAMP\"/g" dist/index.html
           echo "Cache buster: ?v=$STAMP"
 
       - name: 📦 打包站点 artifact
         if: steps.gate.outputs.need_deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: './web'
+          path: './dist'
 
       - name: 🚀 发布到 GitHub Pages
         if: steps.gate.outputs.need_deploy == 'true'

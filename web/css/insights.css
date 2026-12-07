@@ -102,7 +102,8 @@
   background: var(--warning-soft);
 }
 
-.tone-ac .insight-flag {
+.tone-ac .insight-flag,
+.frequency-tab[data-color="blue"].active {
   color: var(--blue-deep);
   background: var(--blue-soft);
 }
@@ -144,7 +145,8 @@
   background: linear-gradient(90deg, var(--red-deep), var(--red));
 }
 
-.structure-bar .seg-blue {
+.structure-bar .seg-blue,
+.frequency-fill.blue {
   background: linear-gradient(90deg, var(--blue-deep), var(--blue));
 }
 
@@ -294,11 +296,6 @@
   background: var(--red-soft);
 }
 
-.frequency-tab[data-color="blue"].active {
-  color: var(--blue-deep);
-  background: var(--blue-soft);
-}
-
 .frequency-list {
   display: flex;
   flex-direction: column;
@@ -364,10 +361,6 @@
   height: 100%;
   background: linear-gradient(90deg, var(--red-deep), var(--red));
   border-radius: inherit;
-}
-
-.frequency-fill.blue {
-  background: linear-gradient(90deg, var(--blue-deep), var(--blue));
 }
 
 .frequency-count {

@@ -274,7 +274,8 @@
   border-bottom: 1px dashed var(--border);
   font-size: 12px;
 }
-.np-kv:last-child { border-bottom: none; }
+.np-kv:last-child,
+.np-recent li:last-child { border-bottom: none; }
 
 .np-k { color: var(--text-3); }
 .np-v {
@@ -298,8 +299,6 @@
   border-bottom: 1px dashed var(--border);
   font-size: 12px;
 }
-.np-recent li:last-child { border-bottom: none; }
-
 .np-recent-idx {
   color: var(--primary);
   font-weight: 700;

@@ -13,7 +13,6 @@ import json
 import os
 import re
 import time
-from collections import defaultdict
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta, timezone
 
@@ -29,6 +28,7 @@ from _utils import write_if_changed
 from manifest import (
     SCHEMA_VERSION,
     extend_baseline,
+    group_draws_by_year,
     load_history_strict,
     verify_history_against_baseline,
 )
@@ -377,13 +377,11 @@ def merge_draws(
 
 
 def save_by_year(all_draws: list[dict]) -> None:
-    by_year: dict[str, list[dict]] = defaultdict(list)
-    for draw in all_draws:
-        by_year[draw["date"][:4]].append(draw)
+    by_year = group_draws_by_year(all_draws)
 
     years_info = []
     for year in sorted(by_year):
-        year_draws = sorted(by_year[year], key=lambda draw: draw["issue"])
+        year_draws = by_year[year]
         write_if_changed(os.path.join(HISTORY_DIR, f"{year}.json"), year_draws)
         years_info.append({
             "year": year,

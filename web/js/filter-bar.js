@@ -6,23 +6,14 @@ import { loadIndex, loadLatest } from './data-loader.js';
 const QUICK_RANGES = [30, 50, 100, 150, 300];
 export const DEFAULT_RECENT = 50;
 
-let idxCache = null;
-let latestCache = null;
-
 function selectField(select) {
   return h('span.select-field', null, select);
 }
 
-/** 当前最新实际开奖序号，避免年末生成不存在的下一期。 */
-function currentIssueSeq() {
-  return latestCache ? latestCache.latest_draw.issue.slice(4) : '001';
-}
-
 /** 仅生成当年真实存在该序号的期号，统计值必须与加载行数一致。 */
-function defaultCompareIssues(seq) {
-  if (!idxCache) return [];
+function compareIssuesForSeq(idx, seq) {
   const sequence = Number(seq);
-  const years = [...idxCache.years]
+  const years = [...idx.years]
     .filter((item) => Number(item.count) >= sequence)
     .map((item) => Number(item.year))
     .sort((a, b) => a - b);
@@ -31,14 +22,13 @@ function defaultCompareIssues(seq) {
 
 export async function mountFilterBar(root) {
   const [idx, latest] = await Promise.all([loadIndex(), loadLatest()]);
-  idxCache = idx;
-  latestCache = latest;
   const latestYear = idx.years[idx.years.length - 1].year;
+  const latestSeq = latest.latest_draw.issue.slice(4);
   const defaultFilter = {
     mode: 'recent',
     recent: DEFAULT_RECENT,
     year: latestYear,
-    compareIssues: defaultCompareIssues(currentIssueSeq()),
+    compareIssues: compareIssuesForSeq(idx, latestSeq),
   };
   // 默认状态：同期对比默认填入"未开奖最新一期"对应的所有历史同期
   if (!store.get('filter')) {
@@ -104,9 +94,9 @@ export async function mountFilterBar(root) {
     // 渲染对应面板
     clear(panel);
     reset.disabled = f.mode === 'recent' && Number(f.recent) === 50;
-    if (f.mode === 'recent') renderRecentPanel(panel, f);
+    if (f.mode === 'recent') renderRecentPanel(panel, f, idx);
     else if (f.mode === 'year') renderYearPanel(panel, f, idx);
-    else if (f.mode === 'compare') renderComparePanel(panel, f);
+    else if (f.mode === 'compare') renderComparePanel(panel, f, idx);
   };
 
   store.subscribe('filter', refresh);
@@ -117,8 +107,8 @@ export async function mountFilterBar(root) {
 // 改造为：下拉 select（与"指定年份"风格统一）+ 「自定义…」按钮 popover
 // 折叠收益：从 6 个快捷按钮 + 输入框 + 应用 + hint（移动端两行 ~80px）
 //          → 一个下拉 + 一个按钮（一行 ~30px），省 ~50px 屏高给走势图
-function renderRecentPanel(panel, f) {
-  const total = idxCache?.total || 3500;
+function renderRecentPanel(panel, f, idx) {
+  const total = idx.total;
 
   const label = h('span.filter-label', null, '范围：');
   const select = h('select.filter-select', { 'aria-label': '最近开奖期数范围' });
@@ -252,9 +242,9 @@ function renderYearPanel(panel, f, idx) {
 }
 
 // ── 同期对比：展示当前对齐期号与可匹配年份数 ──
-function renderComparePanel(panel, f) {
+function renderComparePanel(panel, f, idx) {
   const issues = f.compareIssues || [];
-  const maxSeq = Math.max(...(idxCache?.years || []).map((item) => Number(item.count)), 1);
+  const maxSeq = Math.max(...idx.years.map((item) => Number(item.count)), 1);
   const seq = issues[0] ? String(issues[0]).slice(4) : '001';
   const matched = issues.length;
   const select = h('select.filter-select', { 'aria-label': '选择跨年同期期号' });
@@ -269,7 +259,7 @@ function renderComparePanel(panel, f) {
     store.set('filter', {
       ...f,
       mode: 'compare',
-      compareIssues: defaultCompareIssues(selected),
+      compareIssues: compareIssuesForSeq(idx, selected),
     });
   });
   panel.appendChild(selectField(select));

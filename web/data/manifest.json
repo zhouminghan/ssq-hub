@@ -1,16 +1,16 @@
 {
   "schema_version": "2.0.0",
   "pipeline_version": "2.0.0",
-  "generated_at": "2026-12-06T21:47:46Z",
+  "generated_at": "2026-12-09T00:39:08Z",
   "source": "500彩票网",
-  "total": 3537,
+  "total": 3538,
   "range": [
     "2003-02-23",
-    "2026-12-06"
+    "2026-12-08"
   ],
-  "latest_issue": "2026140",
-  "latest_date": "2026-12-06",
-  "records_sha256": "66d3bbc4f9d9861bc35dc8dd569fbfe7ac2d01e159407dc25d30779250bd5b1e",
+  "latest_issue": "2026141",
+  "latest_date": "2026-12-08",
+  "records_sha256": "e6551ab6f7796c83fbb40c8f1208c62ad4b27c0f14d7b89c5521c2fb330def18",
   "years": [
     {
       "year": "2003",
@@ -267,14 +267,14 @@
     },
     {
       "year": "2026",
-      "count": 140,
+      "count": 141,
       "range": [
         "2026-01-01",
-        "2026-12-06"
+        "2026-12-08"
       ],
       "first_issue": "2026001",
-      "last_issue": "2026140",
-      "records_sha256": "3e53217a3a8ae10c4c0b2cbf24f0f88eea215ae1d3d61dfba4b906bef98f7b48"
+      "last_issue": "2026141",
+      "records_sha256": "e81200eea353f0c89c4d4943f4d873addf65b35711a9bca2521b02ccb4aefe10"
     }
   ]
 }

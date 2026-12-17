@@ -1,27 +1,27 @@
 {
   "schema_version": "2.0.0",
   "pipeline_version": "2.0.0",
-  "generated_at": "2026-12-16T06:57:23Z",
+  "generated_at": "2026-12-17T18:57:50Z",
   "source": "500彩票网",
-  "updated": "2026-12-15",
-  "latest_issue": "2026144",
-  "latest_date": "2026-12-15",
-  "total": 3541,
+  "updated": "2026-12-17",
+  "latest_issue": "2026145",
+  "latest_date": "2026-12-17",
+  "total": 3542,
   "red_freq_global": {
     "01": 684,
     "02": 668,
     "03": 646,
-    "04": 634,
+    "04": 635,
     "05": 635,
     "06": 675,
     "07": 662,
     "08": 653,
-    "09": 657,
-    "10": 659,
+    "09": 658,
+    "10": 660,
     "11": 618,
     "12": 629,
     "13": 647,
-    "14": 698,
+    "14": 699,
     "15": 621,
     "16": 623,
     "17": 676,
@@ -29,7 +29,7 @@
     "19": 647,
     "20": 661,
     "21": 600,
-    "22": 689,
+    "22": 690,
     "23": 605,
     "24": 619,
     "25": 628,
@@ -39,7 +39,7 @@
     "29": 601,
     "30": 650,
     "31": 607,
-    "32": 667,
+    "32": 668,
     "33": 584
   },
   "red_freq_50": {
@@ -48,11 +48,11 @@
     "03": 6,
     "04": 14,
     "05": 10,
-    "06": 9,
+    "06": 8,
     "07": 7,
     "08": 3,
-    "09": 9,
-    "10": 12,
+    "09": 10,
+    "10": 13,
     "11": 9,
     "12": 7,
     "13": 12,
@@ -63,7 +63,7 @@
     "18": 8,
     "19": 7,
     "20": 10,
-    "21": 9,
+    "21": 8,
     "22": 15,
     "23": 5,
     "24": 9,
@@ -74,8 +74,8 @@
     "29": 8,
     "30": 17,
     "31": 10,
-    "32": 8,
-    "33": 7
+    "32": 9,
+    "33": 6
   },
   "red_freq_100": {
     "01": 19,
@@ -86,30 +86,30 @@
     "06": 17,
     "07": 17,
     "08": 12,
-    "09": 18,
-    "10": 21,
-    "11": 18,
+    "09": 19,
+    "10": 22,
+    "11": 17,
     "12": 13,
     "13": 18,
-    "14": 24,
-    "15": 19,
+    "14": 25,
+    "15": 18,
     "16": 21,
-    "17": 13,
+    "17": 12,
     "18": 18,
     "19": 13,
     "20": 15,
     "21": 18,
-    "22": 21,
+    "22": 22,
     "23": 12,
-    "24": 27,
+    "24": 26,
     "25": 18,
     "26": 16,
     "27": 20,
     "28": 18,
     "29": 18,
-    "30": 31,
+    "30": 30,
     "31": 16,
-    "32": 16,
+    "32": 17,
     "33": 18
   },
   "blue_freq_global": {
@@ -122,7 +122,7 @@
     "07": 219,
     "08": 208,
     "09": 217,
-    "10": 206,
+    "10": 207,
     "11": 229,
     "12": 230,
     "13": 205,
@@ -140,13 +140,13 @@
     "07": 1,
     "08": 5,
     "09": 3,
-    "10": 2,
+    "10": 3,
     "11": 5,
     "12": 6,
     "13": 1,
     "14": 4,
     "15": 2,
-    "16": 2
+    "16": 1
   },
   "blue_freq_100": {
     "01": 7,
@@ -158,73 +158,73 @@
     "07": 5,
     "08": 8,
     "09": 5,
-    "10": 3,
+    "10": 4,
     "11": 9,
     "12": 7,
     "13": 3,
     "14": 4,
-    "15": 6,
+    "15": 5,
     "16": 4
   },
   "red_missing": {
-    "01": 2,
-    "02": 5,
-    "03": 2,
-    "04": 10,
-    "05": 2,
-    "06": 4,
-    "07": 1,
-    "08": 5,
-    "09": 7,
+    "01": 3,
+    "02": 6,
+    "03": 3,
+    "04": 0,
+    "05": 3,
+    "06": 5,
+    "07": 2,
+    "08": 6,
+    "09": 0,
     "10": 0,
-    "11": 8,
-    "12": 4,
-    "13": 0,
-    "14": 6,
-    "15": 1,
-    "16": 5,
-    "17": 1,
-    "18": 4,
-    "19": 6,
-    "20": 3,
-    "21": 1,
-    "22": 2,
-    "23": 5,
-    "24": 6,
-    "25": 15,
-    "26": 9,
-    "27": 0,
-    "28": 3,
-    "29": 7,
-    "30": 0,
-    "31": 0,
+    "11": 9,
+    "12": 5,
+    "13": 1,
+    "14": 0,
+    "15": 2,
+    "16": 6,
+    "17": 2,
+    "18": 5,
+    "19": 7,
+    "20": 4,
+    "21": 2,
+    "22": 0,
+    "23": 6,
+    "24": 7,
+    "25": 16,
+    "26": 10,
+    "27": 1,
+    "28": 4,
+    "29": 8,
+    "30": 1,
+    "31": 1,
     "32": 0,
-    "33": 3
+    "33": 4
   },
   "blue_missing": {
-    "01": 3,
-    "02": 4,
-    "03": 5,
-    "04": 25,
-    "05": 8,
-    "06": 35,
-    "07": 46,
-    "08": 0,
-    "09": 20,
-    "10": 6,
-    "11": 12,
-    "12": 7,
-    "13": 11,
-    "14": 1,
-    "15": 13,
-    "16": 36
+    "01": 4,
+    "02": 5,
+    "03": 6,
+    "04": 26,
+    "05": 9,
+    "06": 36,
+    "07": 47,
+    "08": 1,
+    "09": 21,
+    "10": 0,
+    "11": 13,
+    "12": 8,
+    "13": 12,
+    "14": 2,
+    "15": 14,
+    "16": 37
   },
   "red_per_number": {
     "01": {
       "freq_global": 684,
       "freq_50": 9,
       "freq_100": 19,
-      "current_miss": 2,
+      "current_miss": 3,
       "max_miss": 26,
       "max_miss_issue": "2006053",
       "recent_5_issues": [
@@ -239,7 +239,7 @@
       "freq_global": 668,
       "freq_50": 9,
       "freq_100": 17,
-      "current_miss": 5,
+      "current_miss": 6,
       "max_miss": 26,
       "max_miss_issue": "2013068",
       "recent_5_issues": [
@@ -254,7 +254,7 @@
       "freq_global": 646,
       "freq_50": 6,
       "freq_100": 13,
-      "current_miss": 2,
+      "current_miss": 3,
       "max_miss": 32,
       "max_miss_issue": "2013111",
       "recent_5_issues": [
@@ -266,25 +266,25 @@
       ]
     },
     "04": {
-      "freq_global": 634,
+      "freq_global": 635,
       "freq_50": 14,
       "freq_100": 25,
-      "current_miss": 10,
+      "current_miss": 0,
       "max_miss": 47,
       "max_miss_issue": "2023130",
       "recent_5_issues": [
+        "2026145",
         "2026134",
         "2026125",
         "2026123",
-        "2026122",
-        "2026117"
+        "2026122"
       ]
     },
     "05": {
       "freq_global": 635,
       "freq_50": 10,
       "freq_100": 20,
-      "current_miss": 2,
+      "current_miss": 3,
       "max_miss": 43,
       "max_miss_issue": "2026061",
       "recent_5_issues": [
@@ -297,9 +297,9 @@
     },
     "06": {
       "freq_global": 675,
-      "freq_50": 9,
+      "freq_50": 8,
       "freq_100": 17,
-      "current_miss": 4,
+      "current_miss": 5,
       "max_miss": 28,
       "max_miss_issue": "2008142",
       "recent_5_issues": [
@@ -314,7 +314,7 @@
       "freq_global": 662,
       "freq_50": 7,
       "freq_100": 17,
-      "current_miss": 1,
+      "current_miss": 2,
       "max_miss": 24,
       "max_miss_issue": "2020011",
       "recent_5_issues": [
@@ -329,7 +329,7 @@
       "freq_global": 653,
       "freq_50": 3,
       "freq_100": 12,
-      "current_miss": 5,
+      "current_miss": 6,
       "max_miss": 37,
       "max_miss_issue": "2026139",
       "recent_5_issues": [
@@ -341,40 +341,40 @@
       ]
     },
     "09": {
-      "freq_global": 657,
-      "freq_50": 9,
-      "freq_100": 18,
-      "current_miss": 7,
+      "freq_global": 658,
+      "freq_50": 10,
+      "freq_100": 19,
+      "current_miss": 0,
       "max_miss": 28,
       "max_miss_issue": "2006077",
       "recent_5_issues": [
+        "2026145",
         "2026137",
         "2026136",
         "2026132",
-        "2026129",
-        "2026126"
+        "2026129"
       ]
     },
     "10": {
-      "freq_global": 659,
-      "freq_50": 12,
-      "freq_100": 21,
+      "freq_global": 660,
+      "freq_50": 13,
+      "freq_100": 22,
       "current_miss": 0,
       "max_miss": 40,
       "max_miss_issue": "2013122",
       "recent_5_issues": [
+        "2026145",
         "2026144",
         "2026141",
         "2026140",
-        "2026135",
-        "2026134"
+        "2026135"
       ]
     },
     "11": {
       "freq_global": 618,
       "freq_50": 9,
-      "freq_100": 18,
-      "current_miss": 8,
+      "freq_100": 17,
+      "current_miss": 9,
       "max_miss": 30,
       "max_miss_issue": "2012035",
       "recent_5_issues": [
@@ -389,7 +389,7 @@
       "freq_global": 629,
       "freq_50": 7,
       "freq_100": 13,
-      "current_miss": 4,
+      "current_miss": 5,
       "max_miss": 30,
       "max_miss_issue": "2017145",
       "recent_5_issues": [
@@ -404,7 +404,7 @@
       "freq_global": 647,
       "freq_50": 12,
       "freq_100": 18,
-      "current_miss": 0,
+      "current_miss": 1,
       "max_miss": 28,
       "max_miss_issue": "2005054",
       "recent_5_issues": [
@@ -416,25 +416,25 @@
       ]
     },
     "14": {
-      "freq_global": 698,
+      "freq_global": 699,
       "freq_50": 12,
-      "freq_100": 24,
-      "current_miss": 6,
+      "freq_100": 25,
+      "current_miss": 0,
       "max_miss": 33,
       "max_miss_issue": "2012140",
       "recent_5_issues": [
+        "2026145",
         "2026138",
         "2026133",
         "2026127",
-        "2026120",
-        "2026117"
+        "2026120"
       ]
     },
     "15": {
       "freq_global": 621,
       "freq_50": 7,
-      "freq_100": 19,
-      "current_miss": 1,
+      "freq_100": 18,
+      "current_miss": 2,
       "max_miss": 32,
       "max_miss_issue": "2010060",
       "recent_5_issues": [
@@ -449,7 +449,7 @@
       "freq_global": 623,
       "freq_50": 10,
       "freq_100": 21,
-      "current_miss": 5,
+      "current_miss": 6,
       "max_miss": 34,
       "max_miss_issue": "2016054",
       "recent_5_issues": [
@@ -463,8 +463,8 @@
     "17": {
       "freq_global": 676,
       "freq_50": 7,
-      "freq_100": 13,
-      "current_miss": 1,
+      "freq_100": 12,
+      "current_miss": 2,
       "max_miss": 29,
       "max_miss_issue": "2017107",
       "recent_5_issues": [
@@ -479,7 +479,7 @@
       "freq_global": 672,
       "freq_50": 8,
       "freq_100": 18,
-      "current_miss": 4,
+      "current_miss": 5,
       "max_miss": 33,
       "max_miss_issue": "2019145",
       "recent_5_issues": [
@@ -494,7 +494,7 @@
       "freq_global": 647,
       "freq_50": 7,
       "freq_100": 13,
-      "current_miss": 6,
+      "current_miss": 7,
       "max_miss": 27,
       "max_miss_issue": "2013126",
       "recent_5_issues": [
@@ -509,7 +509,7 @@
       "freq_global": 661,
       "freq_50": 10,
       "freq_100": 15,
-      "current_miss": 3,
+      "current_miss": 4,
       "max_miss": 42,
       "max_miss_issue": "2010042",
       "recent_5_issues": [
@@ -522,9 +522,9 @@
     },
     "21": {
       "freq_global": 600,
-      "freq_50": 9,
+      "freq_50": 8,
       "freq_100": 18,
-      "current_miss": 1,
+      "current_miss": 2,
       "max_miss": 33,
       "max_miss_issue": "2009116",
       "recent_5_issues": [
@@ -536,25 +536,25 @@
       ]
     },
     "22": {
-      "freq_global": 689,
+      "freq_global": 690,
       "freq_50": 15,
-      "freq_100": 21,
-      "current_miss": 2,
+      "freq_100": 22,
+      "current_miss": 0,
       "max_miss": 42,
       "max_miss_issue": "2003074",
       "recent_5_issues": [
+        "2026145",
         "2026142",
         "2026136",
         "2026135",
-        "2026126",
-        "2026124"
+        "2026126"
       ]
     },
     "23": {
       "freq_global": 605,
       "freq_50": 5,
       "freq_100": 12,
-      "current_miss": 5,
+      "current_miss": 6,
       "max_miss": 30,
       "max_miss_issue": "2022137",
       "recent_5_issues": [
@@ -568,8 +568,8 @@
     "24": {
       "freq_global": 619,
       "freq_50": 9,
-      "freq_100": 27,
-      "current_miss": 6,
+      "freq_100": 26,
+      "current_miss": 7,
       "max_miss": 25,
       "max_miss_issue": "2003036",
       "recent_5_issues": [
@@ -584,7 +584,7 @@
       "freq_global": 628,
       "freq_50": 7,
       "freq_100": 18,
-      "current_miss": 15,
+      "current_miss": 16,
       "max_miss": 40,
       "max_miss_issue": "2006037",
       "recent_5_issues": [
@@ -599,7 +599,7 @@
       "freq_global": 685,
       "freq_50": 12,
       "freq_100": 16,
-      "current_miss": 9,
+      "current_miss": 10,
       "max_miss": 34,
       "max_miss_issue": "2025087",
       "recent_5_issues": [
@@ -614,7 +614,7 @@
       "freq_global": 659,
       "freq_50": 10,
       "freq_100": 20,
-      "current_miss": 0,
+      "current_miss": 1,
       "max_miss": 26,
       "max_miss_issue": "2011099",
       "recent_5_issues": [
@@ -629,7 +629,7 @@
       "freq_global": 587,
       "freq_50": 6,
       "freq_100": 18,
-      "current_miss": 3,
+      "current_miss": 4,
       "max_miss": 34,
       "max_miss_issue": "2020101",
       "recent_5_issues": [
@@ -644,7 +644,7 @@
       "freq_global": 601,
       "freq_50": 8,
       "freq_100": 18,
-      "current_miss": 7,
+      "current_miss": 8,
       "max_miss": 42,
       "max_miss_issue": "2024018",
       "recent_5_issues": [
@@ -658,8 +658,8 @@
     "30": {
       "freq_global": 650,
       "freq_50": 17,
-      "freq_100": 31,
-      "current_miss": 0,
+      "freq_100": 30,
+      "current_miss": 1,
       "max_miss": 32,
       "max_miss_issue": "2015014",
       "recent_5_issues": [
@@ -674,7 +674,7 @@
       "freq_global": 607,
       "freq_50": 10,
       "freq_100": 16,
-      "current_miss": 0,
+      "current_miss": 1,
       "max_miss": 31,
       "max_miss_issue": "2006004",
       "recent_5_issues": [
@@ -686,25 +686,25 @@
       ]
     },
     "32": {
-      "freq_global": 667,
-      "freq_50": 8,
-      "freq_100": 16,
+      "freq_global": 668,
+      "freq_50": 9,
+      "freq_100": 17,
       "current_miss": 0,
       "max_miss": 29,
       "max_miss_issue": "2022132",
       "recent_5_issues": [
+        "2026145",
         "2026144",
         "2026141",
         "2026139",
-        "2026134",
-        "2026127"
+        "2026134"
       ]
     },
     "33": {
       "freq_global": 584,
-      "freq_50": 7,
+      "freq_50": 6,
       "freq_100": 18,
-      "current_miss": 3,
+      "current_miss": 4,
       "max_miss": 36,
       "max_miss_issue": "2016088",
       "recent_5_issues": [
@@ -721,7 +721,7 @@
       "freq_global": 240,
       "freq_50": 1,
       "freq_100": 7,
-      "current_miss": 3,
+      "current_miss": 4,
       "max_miss": 86,
       "max_miss_issue": "2024068",
       "recent_5_issues": [
@@ -736,7 +736,7 @@
       "freq_global": 212,
       "freq_50": 5,
       "freq_100": 10,
-      "current_miss": 4,
+      "current_miss": 5,
       "max_miss": 112,
       "max_miss_issue": "2024031",
       "recent_5_issues": [
@@ -751,7 +751,7 @@
       "freq_global": 221,
       "freq_50": 4,
       "freq_100": 8,
-      "current_miss": 5,
+      "current_miss": 6,
       "max_miss": 86,
       "max_miss_issue": "2022142",
       "recent_5_issues": [
@@ -766,7 +766,7 @@
       "freq_global": 219,
       "freq_50": 5,
       "freq_100": 10,
-      "current_miss": 25,
+      "current_miss": 26,
       "max_miss": 112,
       "max_miss_issue": "2011003",
       "recent_5_issues": [
@@ -781,7 +781,7 @@
       "freq_global": 220,
       "freq_50": 3,
       "freq_100": 9,
-      "current_miss": 8,
+      "current_miss": 9,
       "max_miss": 104,
       "max_miss_issue": "2004016",
       "recent_5_issues": [
@@ -796,7 +796,7 @@
       "freq_global": 219,
       "freq_50": 1,
       "freq_100": 2,
-      "current_miss": 35,
+      "current_miss": 36,
       "max_miss": 90,
       "max_miss_issue": "2024011",
       "recent_5_issues": [
@@ -811,7 +811,7 @@
       "freq_global": 219,
       "freq_50": 1,
       "freq_100": 5,
-      "current_miss": 46,
+      "current_miss": 47,
       "max_miss": 90,
       "max_miss_issue": "2011120",
       "recent_5_issues": [
@@ -826,7 +826,7 @@
       "freq_global": 208,
       "freq_50": 5,
       "freq_100": 8,
-      "current_miss": 0,
+      "current_miss": 1,
       "max_miss": 94,
       "max_miss_issue": "2016060",
       "recent_5_issues": [
@@ -841,7 +841,7 @@
       "freq_global": 217,
       "freq_50": 3,
       "freq_100": 5,
-      "current_miss": 20,
+      "current_miss": 21,
       "max_miss": 94,
       "max_miss_issue": "2005034",
       "recent_5_issues": [
@@ -853,25 +853,25 @@
       ]
     },
     "10": {
-      "freq_global": 206,
-      "freq_50": 2,
-      "freq_100": 3,
-      "current_miss": 6,
+      "freq_global": 207,
+      "freq_50": 3,
+      "freq_100": 4,
+      "current_miss": 0,
       "max_miss": 62,
       "max_miss_issue": "2026114",
       "recent_5_issues": [
+        "2026145",
         "2026138",
         "2026114",
         "2026051",
-        "2026042",
-        "2026025"
+        "2026042"
       ]
     },
     "11": {
       "freq_global": 229,
       "freq_50": 5,
       "freq_100": 9,
-      "current_miss": 12,
+      "current_miss": 13,
       "max_miss": 107,
       "max_miss_issue": "2022054",
       "recent_5_issues": [
@@ -886,7 +886,7 @@
       "freq_global": 230,
       "freq_50": 6,
       "freq_100": 7,
-      "current_miss": 7,
+      "current_miss": 8,
       "max_miss": 92,
       "max_miss_issue": "2022040",
       "recent_5_issues": [
@@ -901,7 +901,7 @@
       "freq_global": 205,
       "freq_50": 1,
       "freq_100": 3,
-      "current_miss": 11,
+      "current_miss": 12,
       "max_miss": 84,
       "max_miss_issue": "2010153",
       "recent_5_issues": [
@@ -916,7 +916,7 @@
       "freq_global": 220,
       "freq_50": 4,
       "freq_100": 4,
-      "current_miss": 1,
+      "current_miss": 2,
       "max_miss": 94,
       "max_miss_issue": "2022004",
       "recent_5_issues": [
@@ -930,8 +930,8 @@
     "15": {
       "freq_global": 238,
       "freq_50": 2,
-      "freq_100": 6,
-      "current_miss": 13,
+      "freq_100": 5,
+      "current_miss": 14,
       "max_miss": 83,
       "max_miss_issue": "2006111",
       "recent_5_issues": [
@@ -944,9 +944,9 @@
     },
     "16": {
       "freq_global": 238,
-      "freq_50": 2,
+      "freq_50": 1,
       "freq_100": 4,
-      "current_miss": 36,
+      "current_miss": 37,
       "max_miss": 68,
       "max_miss_issue": "2008153",
       "recent_5_issues": [
@@ -960,8 +960,8 @@
   },
   "consecutive": {
     "window": 100,
-    "with_consec_count": 72,
-    "ratio": 0.72
+    "with_consec_count": 73,
+    "ratio": 0.73
   },
   "same_tail": {
     "window": 100,
@@ -971,20 +971,20 @@
   "ac_distribution": {
     "4": 3,
     "5": 7,
-    "6": 15,
-    "7": 21,
+    "6": 14,
+    "7": 22,
     "8": 32,
     "9": 13,
     "10": 9
   },
   "structure_recent_50": {
-    "zone1": 97,
-    "zone2": 104,
+    "zone1": 98,
+    "zone2": 103,
     "zone3": 99,
-    "odd": 139,
-    "even": 161,
-    "small": 145,
-    "big": 155,
+    "odd": 138,
+    "even": 162,
+    "small": 146,
+    "big": 154,
     "total_balls": 300
   }
 }
